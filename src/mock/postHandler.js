@@ -1,13 +1,12 @@
-import { rest } from 'msw';
+import { http, HttpResponse } from 'msw';
+
 const posts = [{
   title: 'title a',
   body: 'body a'
 }];
 
-const postHandler = rest.get('https://jsonplaceholder.typicode.com/posts', (_, res, ctx) => {
-  return res(
-    ctx.status(200),
-    ctx.json(posts)
-  )
-})
+const postHandler = http.get('https://jsonplaceholder.typicode.com/posts', () => {
+  return HttpResponse.json(posts)
+});
+
 export default postHandler;
